@@ -57,6 +57,7 @@
   --tone-purple: oklch(0.67 0.19 305);
   --tone-green: oklch(0.73 0.15 158);
   --tone-orange: oklch(0.72 0.17 52);
+  --tone-yellow: oklch(0.68 0.15 88);
   --on-accent: oklch(0.19 0.01 60);
   --periwinkle: oklch(0.65 0.17 267);
   --butter: oklch(0.88 0.16 98);
@@ -222,14 +223,16 @@ main { overflow: hidden; }
 .insight-row { grid-template-columns: 1fr; justify-items: center; gap: 36px; }
 .insight-row .section-copy { display: flex; flex-direction: column; align-items: center; width: min(760px, 100%); margin-inline: auto; text-align: center; }
 .insight-row .section-copy h2 { max-width: none; font-size: clamp(18px, 3.3vw, 40px); white-space: nowrap; }
-.insight-row .insight-cards { width: min(1200px, calc(100vw - 64px)); }
+.insight-row .insight-cards { width: min(1200px, calc(100vw - 64px)); grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.home-team-card-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
 .insight-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 .insight-card { display: flex; height: clamp(330px, 30vw, 360px); flex-direction: column; padding: 16px; border-radius: 16px; background: var(--card); box-shadow: 0 6px 20px color-mix(in oklab, var(--foreground) 5%, transparent); }
 .tone-blue { --tone: var(--tone-blue); }
 .tone-purple { --tone: var(--tone-purple); }
 .tone-green { --tone: var(--tone-green); }
 .tone-orange { --tone: var(--tone-orange); }
-.insight-card.tone-blue, .insight-card.tone-purple, .insight-card.tone-green, .insight-card.tone-orange {
+.tone-yellow { --tone: var(--tone-yellow); }
+.insight-card.tone-blue, .insight-card.tone-purple, .insight-card.tone-green, .insight-card.tone-orange, .insight-card.tone-yellow {
   border: 1px solid color-mix(in oklab, var(--tone) 58%, transparent);
   box-shadow: 0 6px 20px color-mix(in oklab, var(--tone) 14%, transparent), 0 3px 12px color-mix(in oklab, var(--foreground) 6%, transparent);
 }
@@ -245,8 +248,8 @@ main { overflow: hidden; }
 .insight-card-name:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; border-radius: 3px; }
 .insight-card-profile span { color: var(--muted-foreground); font-size: 12px; line-height: 1.25; }
 .insight-card-open { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; padding: 7px 16px; border: 0; border-radius: 999px; background: var(--foreground); color: var(--background); font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background 0.2s ease, transform 0.15s ease; }
-.insight-card.tone-blue .insight-card-open, .insight-card.tone-purple .insight-card-open, .insight-card.tone-green .insight-card-open, .insight-card.tone-orange .insight-card-open { background: var(--tone); color: var(--on-accent); }
-.insight-card.tone-blue .insight-card-open:hover, .insight-card.tone-purple .insight-card-open:hover, .insight-card.tone-green .insight-card-open:hover, .insight-card.tone-orange .insight-card-open:hover { background: color-mix(in oklab, var(--tone) 84%, #fff); }
+.insight-card.tone-blue .insight-card-open, .insight-card.tone-purple .insight-card-open, .insight-card.tone-green .insight-card-open, .insight-card.tone-orange .insight-card-open, .insight-card.tone-yellow .insight-card-open { background: var(--tone); color: var(--on-accent); }
+.insight-card.tone-blue .insight-card-open:hover, .insight-card.tone-purple .insight-card-open:hover, .insight-card.tone-green .insight-card-open:hover, .insight-card.tone-orange .insight-card-open:hover, .insight-card.tone-yellow .insight-card-open:hover { background: color-mix(in oklab, var(--tone) 84%, #fff); }
 .insight-row .insight-card .insight-card-open { background: #000; color: #fff; }
 .insight-row .insight-card .insight-card-open:hover { background: #222; }
 .insight-card-open:active { transform: scale(0.97); }
@@ -304,6 +307,7 @@ main { overflow: hidden; }
   .language-switcher { display: none; }
   .workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .insight-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insight-row .insight-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .site-header { width: 100%; height: 60px; margin: 0 auto; padding-inline: 16px; border-radius: 0; background: #fff; }
@@ -374,6 +378,7 @@ main { overflow: hidden; }
   .center-intro { margin-bottom: 26px; }
   .workflow-grid { grid-template-columns: 1fr; gap: 28px; }
   .insight-cards { grid-template-columns: 1fr; }
+  .insight-row .insight-cards { grid-template-columns: 1fr; }
   .workflow-image { height: 300px; }
   .workflow-card p { max-width: 350px; }
   .feature-row { padding-top: 85px; }

@@ -8,7 +8,9 @@ import { useI18n } from "@/i18n";
 import AOS from "@/lib/aos/aos";
 import "@/lib/aos/aos.css";
 
-const people = [
+type Person = { username: string; tone: string; name: string; photo: string; cover: string; email?: string; github: string; twitter?: string; site: string };
+
+const people: Person[] = [
   {
     username: "xarkgg",
     tone: "blue",
@@ -52,6 +54,17 @@ const people = [
     github: "https://github.com/mhizer-fatai",
     twitter: "https://x.com/playmaster001",
     site: "https://github.com/mhizer-fatai",
+  },
+  {
+    username: "furieeee",
+    tone: "yellow",
+    name: "Chuka Nelson",
+    photo: "/furiee.jpeg",
+    cover: "/fur.jpeg",
+    github: "https://github.com/furieeee",
+    twitter: "https://x.com/Furi_ee",
+    site: "#",
+    email: "nelson@baseline.dev",
   },
 ];
 
@@ -166,14 +179,14 @@ export default function Team() {
                   <div><strong className="insight-card-contributions-value"><GitBranchPlus aria-hidden="true" /><StatValue value={stats === null ? null : stats?.contributions} /></strong><span>{t("Contributions")}</span></div>
                   <div><strong className="insight-card-followers-value"><UserRoundCheck aria-hidden="true" /><StatValue value={stats === null ? null : stats?.followers} /></strong><span>{t("Followers")}</span></div>
                 </div>
-                <a className="insight-card-contact" href={`mailto:${person.email}`}>
+                {person.email && <a className="insight-card-contact" href={`mailto:${person.email}`}>
                   <span className="insight-card-contact-icon">
                     <ArrowRight className="insight-card-contact-arrow" aria-hidden="true" />
                     <Check className="insight-card-contact-check" aria-hidden="true" />
                   </span>
                   <span className="insight-card-contact-label">{t("Get in Touch")}</span>
                   <span className="insight-card-contact-email">{person.email}</span>
-                </a>
+                </a>}
               </article>
             );
           })}
