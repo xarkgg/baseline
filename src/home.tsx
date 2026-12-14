@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useI18n } from "@/i18n";
-import { featuredProjects, formatIndex, formatNoteDate, notes, projects } from "@/content";
+import { featuredProjects, formatIndex, projects } from "@/content";
 import "./publication.css";
 
 export default function Home() {
@@ -66,25 +66,6 @@ export default function Home() {
               <span className="index-meta"><ArrowUpRight aria-hidden="true" /></span>
             </a>
           )}
-        </div>
-      </section>
-
-      <section className="index-notes content-wrap">
-        <div className="index-label">
-          <span>{t("Notes")}</span>
-          <a href="/notes">{t("All notes")}</a>
-        </div>
-        <div className="index-list">
-          {notes.slice(0, 2).map((note) => (
-            <a className="index-row note-row" key={note.slug} href={`/notes/${note.slug}`}>
-              <span className="index-num">{formatNoteDate(note.date)}</span>
-              <span className="index-body">
-                <span className="index-name">{note.title}</span>
-                <span className="index-tagline">{note.summary}</span>
-              </span>
-              <span className="index-meta"><ArrowUpRight aria-hidden="true" /></span>
-            </a>
-          ))}
         </div>
       </section>
 

@@ -79,7 +79,6 @@ export default function SiteHeader() {
       <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label={t("Main navigation")}>
         <a href={homeHref} onClick={() => setMenuOpen(false)}>{t("Home")}</a>
         <a href="/work" onClick={() => setMenuOpen(false)}>{t("Work")}</a>
-        <a href="/notes" onClick={() => setMenuOpen(false)}>{t("Notes")}</a>
         <a href="/resources" onClick={() => setMenuOpen(false)}>{t("Resources")}</a>
         <a href={teamHref} onClick={() => setMenuOpen(false)}>{t("Team")}</a>
         <a href={contactHref} onClick={() => setMenuOpen(false)}>{t("Contact")}</a>

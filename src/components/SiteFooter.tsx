@@ -13,7 +13,6 @@ export default function SiteFooter() {
         <span>© {new Date().getFullYear()} Baseline · Groundwork First</span>
         <div>
           <a href="/work">{t("Work")}</a>
-          <a href="/notes">{t("Notes")}</a>
           <a href="/contact">{t("Contact")}</a>
         </div>
       </div>
