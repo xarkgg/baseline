@@ -18,120 +18,13 @@ export type Project = {
   tags: string[];
   kind: ProjectKind;
   status: string;
+  /** On the front index. The rest stay in the archive at /work. */
+  featured?: boolean;
 };
 
-export const projects: Project[] = [
-  {
-    slug: "sherwood",
-    order: 1,
-    name: "Sherwood",
-    tagline: "A floor under a stock token.",
-    description:
-      "Buy a floor under a stock token, keep every gain above it, and settle against prices read from the chain. If the price never falls through, you simply keep your upside.",
-    image: "/sherwood.png",
-    href: "https://sherwoodnotes.vercel.app/",
-    repo: "https://github.com/xarkgg/sherwood",
-    tags: [
-      "Solidity contracts + a React app",
-      "Foundry, Chainlink, USDG",
-      "Robinhood Chain testnet, 46630",
-      "Live on testnet · unaudited",
-    ],
-    kind: "Product",
-    status: "Testnet",
-  },
-  {
-    slug: "zac",
-    order: 2,
-    name: "Zac",
-    tagline: "Send Zcash by name, not by address.",
-    description:
-      "Send and receive Zcash by a name instead of an address, with payment requests that only the two people involved can read — including from the app's own server.",
-    image: "/zac.png",
-    href: "https://zacpay.netlify.app/",
-    repo: "https://github.com/mhizer-fatai/zac",
-    tags: [
-      "Non-custodial web app",
-      "React 19, Hono, Zcash (ZIP-316/321)",
-      "ZECATHON 2026 · Shielded Payments",
-      "Live · verified on mainnet",
-    ],
-    kind: "Product",
-    status: "Live",
-  },
-  {
-    slug: "condition",
-    order: 3,
-    name: "Condition",
-    tagline: "Parametric insurance with private claims.",
-    description:
-      "Condition is parametric insurance on Midnight. Policy terms and trigger events live on the public ledger. Who claimed — and the proof that their settlement was fair — never does.",
-    image: "/condition.png",
-    href: "https://trycondition.vercel.app/",
-    tags: [
-      "Parametric insurance",
-      "Live on Midnight preprod",
-      "Client-side zero-knowledge proofs",
-      "Private claims · public receipts",
-    ],
-    kind: "Product",
-    status: "Preprod",
-  },
-  {
-    slug: "exetazo",
-    order: 4,
-    name: "Exetazo",
-    tagline: "Terms of service, read for you.",
-    description:
-      "Exetazo reads the terms of service for you, then shows the clauses that could cost you money, your data, or your right to sue. Every flag comes with the exact sentence it came from — so you can check it yourself.",
-    image: "/exetazo.png",
-    href: "https://www.exetazo.xyz/",
-    tags: [
-      "Terms of service analysis",
-      "Risk clause detection",
-      "Source-linked findings",
-      "Privacy · data · arbitration",
-    ],
-    kind: "Tool",
-    status: "Live",
-  },
-  {
-    slug: "legacy",
-    order: 5,
-    name: "Legacy",
-    tagline: "A contract should outlive its account holder.",
-    description:
-      "A succession layer for tokenized real-world assets — because a contract outlives its account holder.",
-    image: "/legacy.png",
-    href: "https://legacydemo.vercel.app/",
-    tags: [
-      "Tokenized real-world assets",
-      "Digital succession",
-      "Smart contract inheritance",
-      "Account continuity",
-    ],
-    kind: "Experiment",
-    status: "Demo",
-  },
-  {
-    slug: "haqi",
-    order: 6,
-    name: "Haqi",
-    tagline: "Air quality, with receipts.",
-    description:
-      "Haqi investigates live air-quality data across scattered sources and answers with a one-glance verdict a 14-year-old understands, plus the weighted evidence chain behind it, every receipt logged.",
-    image: "/haqi.png",
-    href: "https://haqi-one.vercel.app/",
-    tags: [
-      "Air-quality intelligence",
-      "Live multi-source data",
-      "Evidence-weighted answers",
-      "Auditable receipts",
-    ],
-    kind: "Tool",
-    status: "Live",
-  },
-];
+export const projects: Project[] = [];
+
+export const featuredProjects: Project[] = projects.filter((project) => project.featured);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

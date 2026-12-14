@@ -432,3 +432,21 @@
   }
 }
 
+
+
+/* Empty states for the index and the archive while the catalogue is empty. */
+
+.index-empty,
+.work-empty {
+  margin: 0;
+  padding: clamp(28px, 4vw, 44px) 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.work-empty {
+  border-bottom: 0;
+}
+

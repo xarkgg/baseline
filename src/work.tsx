@@ -107,6 +107,11 @@ export default function Work() {
             </div>
           </article>
         ))}
+        {projects.length === 0 && (
+          <p className="work-empty">
+            {t("Nothing is public yet. Projects land here as they ship.")}
+          </p>
+        )}
         {visibleProjectCount < projects.length && (
           <div className="work-see-more-wrap">
             <Button

@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useI18n } from "@/i18n";
-import { formatIndex, formatNoteDate, notes, projects } from "@/content";
+import { featuredProjects, formatIndex, formatNoteDate, notes, projects } from "@/content";
 import "./publication.css";
 
 export default function Home() {
@@ -32,10 +32,10 @@ export default function Home() {
       <section className="index-feed content-wrap" aria-label={t("Index")}>
         <div className="index-label">
           <span>{t("Index")}</span>
-          <span>{formatIndex(projects.length)} {t("entries")}</span>
+          <span>{formatIndex(featuredProjects.length)} {t("entries")}</span>
         </div>
         <div className="index-list">
-          {projects.map((project) => (
+          {featuredProjects.map((project) => (
             <a className="index-row" key={project.slug} href={`/project/${project.slug}`}>
               <span className="index-num">{formatIndex(project.order)}</span>
               <span className="index-body">
@@ -51,6 +51,21 @@ export default function Home() {
               </span>
             </a>
           ))}
+          {featuredProjects.length === 0 && (
+            <p className="index-empty">
+              {t("Nothing is listed yet. The first entries land here as they ship.")}
+            </p>
+          )}
+          {projects.length > 0 && (
+            <a className="index-row index-row-more" href="/work">
+              <span className="index-num">···</span>
+              <span className="index-body">
+                <span className="index-name">{t("The rest of the work")}</span>
+                <span className="index-tagline">{t("Case studies, experiments and everything else we have shipped.")}</span>
+              </span>
+              <span className="index-meta"><ArrowUpRight aria-hidden="true" /></span>
+            </a>
+          )}
         </div>
       </section>
 
