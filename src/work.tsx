@@ -7,98 +7,9 @@ import SiteFooter from "@/components/SiteFooter";
 import { useI18n } from "@/i18n";
 import AOS from "@/lib/aos/aos";
 import "@/lib/aos/aos.css";
+import { projects } from "@/content";
 
-type Project = {
-  name: string;
-  description: string;
-  image: string;
-  href: string;
-  repo?: string;
-  tags: string[];
-};
 
-const projects: Project[] = [
-  {
-    name: "Sherwood",
-    description:
-      "Buy a floor under a stock token, keep every gain above it, and settle against prices read from the chain. If the price never falls through, you simply keep your upside.",
-    image: "/sherwood.png",
-    href: "https://sherwoodnotes.vercel.app/",
-    repo: "https://github.com/xarkgg/sherwood",
-    tags: [
-      "Solidity contracts + a React app",
-      "Foundry, Chainlink, USDG",
-      "Robinhood Chain testnet, 46630",
-      "Live on testnet · unaudited",
-    ],
-  },
-  {
-    name: "Zac",
-    description:
-      "Send and receive Zcash by a name instead of an address, with payment requests that only the two people involved can read — including from the app's own server.",
-    image: "/zac.png",
-    href: "https://zacpay.netlify.app/",
-    repo: "https://github.com/mhizer-fatai/zac",
-    tags: [
-      "Non-custodial web app",
-      "React 19, Hono, Zcash (ZIP-316/321)",
-      "ZECATHON 2026 · Shielded Payments",
-      "Live · verified on mainnet",
-    ],
-  },
-  {
-    name: "Condition",
-    description:
-      "Condition is parametric insurance on Midnight. Policy terms and trigger events live on the public ledger. Who claimed — and the proof that their settlement was fair — never does.",
-    image: "/condition.png",
-    href: "https://trycondition.vercel.app/",
-    tags: [
-      "Parametric insurance",
-      "Live on Midnight preprod",
-      "Client-side zero-knowledge proofs",
-      "Private claims · public receipts",
-    ],
-  },
-  {
-    name: "Exetazo",
-    description:
-      "Exetazo reads the terms of service for you, then shows the clauses that could cost you money, your data, or your right to sue. Every flag comes with the exact sentence it came from — so you can check it yourself.",
-    image: "/exetazo.png",
-    href: "https://www.exetazo.xyz/",
-    tags: [
-      "Terms of service analysis",
-      "Risk clause detection",
-      "Source-linked findings",
-      "Privacy · data · arbitration",
-    ],
-  },
-  {
-    name: "Legacy",
-    description:
-      "A succession layer for tokenized real-world assets — because a contract outlives its account holder.",
-    image: "/legacy.png",
-    href: "https://legacydemo.vercel.app/",
-    tags: [
-      "Tokenized real-world assets",
-      "Digital succession",
-      "Smart contract inheritance",
-      "Account continuity",
-    ],
-  },
-  {
-    name: "Haqi",
-    description:
-      "Haqi investigates live air-quality data across scattered sources and answers with a one-glance verdict a 14-year-old understands, plus the weighted evidence chain behind it, every receipt logged.",
-    image: "/haqi.png",
-    href: "https://haqi-one.vercel.app/",
-    tags: [
-      "Air-quality intelligence",
-      "Live multi-source data",
-      "Evidence-weighted answers",
-      "Auditable receipts",
-    ],
-  },
-];
 
 export default function Work() {
   const { t } = useI18n();
