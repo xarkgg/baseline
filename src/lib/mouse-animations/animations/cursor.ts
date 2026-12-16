@@ -26,12 +26,10 @@ export class CustomCursor implements MouseAnimationsBase {
     this.follower = new MouseFollower({
       smoothness: this.options.smoothness,
       onRawMove: (x, y) => {
-        this.innerDot.style.left = `${x}px`;
-        this.innerDot.style.top = `${y}px`;
+        this.innerDot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
       },
       onFrame: (x, y) => {
-        this.outerRing.style.left = `${x}px`;
-        this.outerRing.style.top = `${y}px`;
+        this.outerRing.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
       },
       onFirstMove: () => {
         if (this.options.hideDefault) document.body.classList.add('__ma-hide-cursor');
@@ -58,8 +56,8 @@ export class CustomCursor implements MouseAnimationsBase {
         pointer-events: none;
         border-radius: 50%;
         z-index: 1000000;
-        transform: translate(-50%,-50%);
-        will-change: left, top;
+        transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+        will-change: transform;
       }
       .__ma-cursor-dot {
         width: ${innerSize}px; height: ${innerSize}px;

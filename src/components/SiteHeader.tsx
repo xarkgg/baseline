@@ -26,11 +26,9 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { language, setLanguage, t } = useI18n();
   const languageRef = useRef<HTMLDetailsElement>(null);
-  const isHomePage = window.location.pathname === "/";
   const homeHref = "/";
   const teamHref = "/team";
-  const contactHref = "/contact";
-  const getStartedHref = isHomePage ? "#get-started" : "/#get-started";
+  const contactHref = "mailto:hello@ourbaseline.xyz";
   const activeLanguage = languages.find((item) => item.lang === language) ?? defaultLanguage;
   const ActiveFlag = activeLanguage.Flag;
 
@@ -78,10 +76,8 @@ export default function SiteHeader() {
       </Button>
       <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label={t("Main navigation")}>
         <a href={homeHref} onClick={() => setMenuOpen(false)}>{t("Home")}</a>
-        <a href="/work" onClick={() => setMenuOpen(false)}>{t("Work")}</a>
-        <a href="/resources" onClick={() => setMenuOpen(false)}>{t("Resources")}</a>
+        <a href="/publications" onClick={() => setMenuOpen(false)}>{t("Publications")}</a>
         <a href={teamHref} onClick={() => setMenuOpen(false)}>{t("Team")}</a>
-        <a href={contactHref} onClick={() => setMenuOpen(false)}>{t("Contact")}</a>
       </nav>
       <div className="header-actions">
         <details className="language-switcher" ref={languageRef}>
@@ -103,7 +99,7 @@ export default function SiteHeader() {
           </div>
         </details>
         <Button asChild size="sm" className="nav-cta">
-          <a href={getStartedHref} onClick={() => setMenuOpen(false)}>{t("Build With Us")}</a>
+          <a href={contactHref} onClick={() => setMenuOpen(false)}>{t("Build With Us")}</a>
         </Button>
       </div>
     </header>

@@ -1,6 +1,6 @@
 /** Configuration for a MouseFollower instance. */
 export interface MouseFollowerOptions {
-  /** Lerp factor (0–1). 1 = instant snap, lower = smooth lag. */
+  /** Lerp factor (0-1). 1 = instant snap, lower = smooth lag. */
   smoothness: number;
   /** Called each tick with the smoothed cursor position. */
   onFrame: (x: number, y: number) => void;
@@ -35,7 +35,7 @@ export class MouseFollower {
   }
 
   /**
-   * Lerp factor (0–1). Lower values give a smoother, laggier follow.
+   * Lerp factor (0-1). Lower values give a smoother, laggier follow.
    * Setting it at runtime switches between the rAF lerp loop and the
    * instant mousemove path, and starts or stops the loop as needed.
    */
@@ -101,13 +101,27 @@ export class MouseFollower {
       this.smoothX = this.rawX;
       this.smoothY = this.rawY;
       this.options.onFrame(this.rawX, this.rawY);
+    } else if (this.active && this.rafId === null) {
+      this.rafId = requestAnimationFrame(this.loop);
     }
   };
 
   private loop = (): void => {
-    if (!this.active) return;
-    this.smoothX += (this.rawX - this.smoothX) * this.options.smoothness;
-    this.smoothY += (this.rawY - this.smoothY) * this.options.smoothness;
+    if (!this.active) {
+      this.rafId = null;
+      return;
+    }
+    const dx = this.rawX - this.smoothX;
+    const dy = this.rawY - this.smoothY;
+    if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+      this.smoothX = this.rawX;
+      this.smoothY = this.rawY;
+      this.options.onFrame(this.smoothX, this.smoothY);
+      this.rafId = null;
+      return;
+    }
+    this.smoothX += dx * this.options.smoothness;
+    this.smoothY += dy * this.options.smoothness;
     this.options.onFrame(this.smoothX, this.smoothY);
     this.rafId = requestAnimationFrame(this.loop);
   };

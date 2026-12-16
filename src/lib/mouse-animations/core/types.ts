@@ -15,7 +15,7 @@ export interface TrailOptions {
   size?: number;
   /** Number of trail points to keep. Default: 20 */
   length?: number;
-  /** Alpha subtracted per frame (0–1). Default: 0.05 */
+  /** Alpha subtracted per frame (0-1). Default: 0.05 */
   decay?: number;
   /** Optional CSS blur in px. Default: 0 */
   blur?: number;
@@ -39,7 +39,7 @@ export interface CustomCursorOptions {
   innerColor?: string;
   /** Outer ring color. Default: 'rgba(255,255,255,0.5)' */
   outerColor?: string;
-  /** Outer ring lerp factor (0–1). Default: 0.15 */
+  /** Outer ring lerp factor (0-1). Default: 0.15 */
   smoothness?: number;
   /** Hide the native cursor. Default: true */
   hideDefault?: boolean;
@@ -52,7 +52,7 @@ export interface MagneticOptions {
   strength?: number;
   /** Activation radius in px. Default: 100 */
   radius?: number;
-  /** Lerp ease factor (0–1). Default: 0.15 */
+  /** Lerp ease factor (0-1). Default: 0.15 */
   ease?: number;
 }
 
@@ -74,7 +74,7 @@ export interface ParallaxOptions {
   selector: string;
   /** Max translation in px at viewport edge. Default: 20 */
   depth?: number;
-  /** Lerp ease factor (0–1). Default: 0.1 */
+  /** Lerp ease factor (0-1). Default: 0.1 */
   ease?: number;
 }
 
@@ -85,7 +85,7 @@ export interface TiltOptions {
   maxTilt?: number;
   /** CSS perspective distance in px. Default: 800 */
   perspective?: number;
-  /** Lerp ease factor (0–1). Default: 0.1 */
+  /** Lerp ease factor (0-1). Default: 0.1 */
   ease?: number;
   /** Show a glare highlight overlay. Default: false */
   glare?: boolean;
@@ -94,9 +94,9 @@ export interface TiltOptions {
 export interface InvertOptions {
   /** Cursor circle size in px. Default: 40 */
   size?: number;
-  /** Circle color. Use any opaque CSS color — the inversion is driven by mix-blend-mode: difference. Default: '#ffffff' */
+  /** Circle color. Use any opaque CSS color. The inversion is driven by mix-blend-mode: difference. Default: '#ffffff' */
   color?: string;
-  /** Lerp smoothness factor (0–1). 1 = instant snap, lower = lag. Default: 1 */
+  /** Lerp smoothness factor (0-1). 1 = instant snap, lower = lag. Default: 1 */
   smoothness?: number;
   /** Hide the native cursor. Default: true */
   hideDefault?: boolean;
@@ -118,7 +118,7 @@ export interface FlashlightOptions {
   size?: number;
   /** Blur radius in px applied outside the circle. 0 = no blur. Default: 0 */
   blur?: number;
-  /** Lerp smoothness factor (0–1). 1 = instant snap, lower = lag/smoothing. Default: 1 */
+  /** Lerp smoothness factor (0-1). 1 = instant snap, lower = lag/smoothing. Default: 1 */
   smoothness?: number;
 }
 
@@ -133,7 +133,7 @@ export interface ImageOptions {
   offsetX?: number;
   /** Vertical offset from cursor position in px. Default: 0 */
   offsetY?: number;
-  /** Lerp smoothness factor (0–1). 1 = instant snap, lower = lag. Default: 1 */
+  /** Lerp smoothness factor (0-1). 1 = instant snap, lower = lag. Default: 1 */
   smoothness?: number;
   /** Hide the native cursor. Default: true */
   hideDefault?: boolean;
@@ -145,7 +145,7 @@ export interface ImageOptions {
   /**
    * Alternate cursor images per interaction state.
    * Built-in keys: `'hover'` (a, button, input…), `'active'` (mousedown held).
-   * Any other string key is treated as a CSS selector — matched via closest().
+   * Any other string key is treated as a CSS selector, matched via closest().
    * @example
    * states: {
    *   hover:  '<svg .../>',

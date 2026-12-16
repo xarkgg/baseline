@@ -248,10 +248,10 @@ function App() {
           <p>{t("The same four walls show up wherever engineering is taught, hired or credited. We build around them instead of building on top of them.")}</p>
         </div>
         <div className="workflow-grid">
-          <WorkflowCard animation="flip-up" delay={0} image={credentialsFirst} alt="Stack of framed diplomas waiting to be handed out" title="Credentials first" description="What you can show beats what you can do — so people without the right school never get the first look." />
+          <WorkflowCard animation="flip-up" delay={0} image={credentialsFirst} alt="Stack of framed diplomas waiting to be handed out" title="Credentials first" description="What you can show beats what you can do, so people without the right school never get the first look." />
           <WorkflowCard animation="flip-up" delay={100} image={paywalledTools} alt="Credit cards resting on a laptop keyboard" title="Paywalled tools" description="The stack that teaches you fastest is priced like the job you're trying to get." />
           <WorkflowCard animation="flip-up" delay={200} image={closedSystems} alt="Engineer monitoring server racks behind a glass wall" title="Closed systems" description="Learn to use it, never to understand it. The machinery stays behind glass, and so does the knowledge." />
-          <WorkflowCard animation="flip-up" delay={300} image={noFirstProject} alt="Man sitting in front of a laptop, deep in thought" title="No first project" description="A path into engineering needs somewhere real to start — a first shipped thing, not another tutorial." />
+          <WorkflowCard animation="flip-up" delay={300} image={noFirstProject} alt="Man sitting in front of a laptop, deep in thought" title="No first project" description="A path into engineering needs somewhere real to start: a first shipped thing, not another tutorial." />
         </div>
       </section>
 
@@ -294,9 +294,9 @@ function App() {
                 </div>
                 <div className="insight-card-divider" aria-hidden="true" />
                 <div className="insight-card-stats">
-                  <div><strong className="insight-card-repositories-value"><Warehouse aria-hidden="true" />{stats?.repositories.toLocaleString() ?? "—"}</strong><span>{t("Repositories")}</span></div>
-                  <div><strong className="insight-card-contributions-value"><GitBranchPlus aria-hidden="true" />{stats?.contributions.toLocaleString() ?? "—"}</strong><span>{t("Contributions")}</span></div>
-                  <div><strong className="insight-card-followers-value"><UserRoundCheck aria-hidden="true" />{stats?.followers.toLocaleString() ?? "—"}</strong><span>{t("Followers")}</span></div>
+                  <div><strong className="insight-card-repositories-value"><Warehouse aria-hidden="true" />{stats?.repositories.toLocaleString() ?? "…"}</strong><span>{t("Repositories")}</span></div>
+                  <div><strong className="insight-card-contributions-value"><GitBranchPlus aria-hidden="true" />{stats?.contributions.toLocaleString() ?? "…"}</strong><span>{t("Contributions")}</span></div>
+                  <div><strong className="insight-card-followers-value"><UserRoundCheck aria-hidden="true" />{stats?.followers.toLocaleString() ?? "…"}</strong><span>{t("Followers")}</span></div>
                 </div>
                 <div className="insight-card-contact">
                   <span className="insight-card-contact-icon">
@@ -364,7 +364,7 @@ function SignupForm({
   return (
     <form className={`signup-form${compact ? " compact" : ""}`} onSubmit={onSubmit} id={id}>
       {submitted ? (
-        <p className="signup-success" role="status"><Check aria-hidden="true" /> {t("You’re on the list — we’ll be in touch.")}</p>
+        <p className="signup-success" role="status"><Check aria-hidden="true" /> {t("You’re on the list. We’ll be in touch.")}</p>
       ) : (
         <>
           <label className="sr-only" htmlFor={`${id}-email`}>{t("Your email address")}</label>

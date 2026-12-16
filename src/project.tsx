@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useI18n } from "@/i18n";
+import NotFound from "@/not-found";
 import { formatIndex, getNextProject, getProject } from "@/content";
 import "./publication.css";
 
@@ -13,22 +14,10 @@ export default function Project({ slug }: { slug: string }) {
   const next = getNextProject(slug);
 
   useEffect(() => {
-    document.title = project ? `${project.name} | Baseline` : `Not found | Baseline`;
+    document.title = project ? `${project.name} | Baseline` : "404 | Baseline";
   }, [project]);
 
-  if (!project) {
-    return (
-      <main className="project-page">
-        <SiteHeader />
-        <section className="project-missing content-wrap">
-          <p className="index-kicker">404</p>
-          <h1>{t("Nothing at this address.")}</h1>
-          <a className="project-back" href="/"><ArrowLeft aria-hidden="true" /> {t("Back to the index")}</a>
-        </section>
-        <SiteFooter />
-      </main>
-    );
-  }
+  if (!project) return <NotFound />;
 
   return (
     <main className="project-page">

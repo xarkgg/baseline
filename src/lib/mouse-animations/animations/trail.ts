@@ -33,10 +33,16 @@ export class Trail implements MouseAnimationsBase {
   private onMove = (): void => {
     this.points.push({ x: this.tracker.x, y: this.tracker.y, alpha: 1 });
     if (this.points.length > this.options.length) this.points.shift();
+    if (this.active && this.rafId === null) {
+      this.rafId = requestAnimationFrame(this.loop);
+    }
   };
 
   private loop = (): void => {
-    if (!this.active) return;
+    if (!this.active) {
+      this.rafId = null;
+      return;
+    }
     const context = this.overlay.ctx;
     context.clearRect(0, 0, this.overlay.canvas.width, this.overlay.canvas.height);
 
@@ -56,14 +62,19 @@ export class Trail implements MouseAnimationsBase {
     this.points = this.points.filter((point) => point.alpha > 0);
     context.globalAlpha = 1;
     if (this.options.blur > 0) context.filter = 'none';
-    this.rafId = requestAnimationFrame(this.loop);
+
+    if (this.points.length > 0) {
+      this.rafId = requestAnimationFrame(this.loop);
+    } else {
+      context.clearRect(0, 0, this.overlay.canvas.width, this.overlay.canvas.height);
+      this.rafId = null;
+    }
   };
 
   enable(): void {
     if (this.active) return;
     this.active = true;
     this.tracker.subscribe(this.onMove);
-    this.rafId = requestAnimationFrame(this.loop);
   }
 
   /** Update options live. The trail picks them up on the next frame. */

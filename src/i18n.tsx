@@ -5,8 +5,11 @@ export type Language = "en" | "es" | "fr" | "de" | "pt" | "pcm";
 const translations: Record<string, Partial<Record<Language, string>>> = {
   "Home": { es: "Inicio", fr: "Accueil", de: "Startseite", pt: "Início", pcm: "Home" },
   "Work": { es: "Proyectos", fr: "Projets", de: "Projekte", pt: "Projetos", pcm: "Wok" },
-  "Resources": { es: "Recursos", fr: "Ressources", de: "Ressourcen", pt: "Recursos", pcm: "Resources" },
+  "Publications": { es: "Publicaciones", fr: "Publications", de: "Veröffentlichungen", pt: "Publicações", pcm: "Publications" },
   "Team": { es: "Equipo", fr: "Équipe", de: "Team", pt: "Equipa", pcm: "Di team" },
+  "Meet the team": { es: "Conoce al equipo", fr: "Rencontrez l'équipe", de: "Das Team", pt: "Conheça a equipa", pcm: "Meet di team" },
+  "Open profile": { es: "Abrir perfil", fr: "Ouvrir le profil", de: "Profil öffnen", pt: "Abrir perfil", pcm: "Open profile" },
+  "Close profile": { es: "Cerrar perfil", fr: "Fermer le profil", de: "Profil schließen", pt: "Fechar perfil", pcm: "Close profile" },
   "Contact": { es: "Contacto", fr: "Contact", de: "Kontakt", pt: "Contacto", pcm: "Contact" },
   "Build With Us": { es: "Construye con nosotros", fr: "Construisons ensemble", de: "Gemeinsam bauen", pt: "Construa connosco", pcm: "Make we build" },
   "Select language": { es: "Seleccionar idioma", fr: "Choisir la langue", de: "Sprache auswählen", pt: "Selecionar idioma", pcm: "Choose language" },
@@ -88,19 +91,19 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
     pt: "Está a trabalhar em algo real ou quer participar num dos nossos projetos? Respondemos a todas as mensagens.",
     pcm: "You dey work on something real, or wan join one of our own? We dey reply every message.",
   },
-  "You’re on the list — we’ll be in touch.": { es: "Ya estás en la lista; nos pondremos en contacto.", fr: "Vous êtes sur la liste, nous vous contacterons.", de: "Du stehst auf der Liste – wir melden uns.", pt: "Já está na lista; entraremos em contacto.", pcm: "You don enter the list — we go reach you." },
+  "You’re on the list. We’ll be in touch.": { es: "Ya estás en la lista; nos pondremos en contacto.", fr: "Vous êtes sur la liste, nous vous contacterons.", de: "Du stehst auf der Liste. Wir melden uns.", pt: "Já está na lista; entraremos em contacto.", pcm: "You don enter the list. We go reach you." },
   "Your email address": { es: "Tu correo electrónico", fr: "Votre adresse e-mail", de: "Deine E-Mail-Adresse", pt: "O seu endereço de e-mail", pcm: "Your email address" },
   "See More": { es: "Ver más", fr: "Voir plus", de: "Mehr anzeigen", pt: "Ver mais", pcm: "See more" },
   "We build, then we show the work.": { es: "Construimos y mostramos el trabajo.", fr: "Nous construisons, puis nous montrons le travail.", de: "Wir bauen und zeigen dann unsere Arbeit.", pt: "Construímos e mostramos o trabalho.", pcm: "We build am, then show the work." },
   "More on the workbench.": { es: "Más proyectos en marcha.", fr: "D’autres projets en cours.", de: "Mehr auf der Werkbank.", pt: "Mais projetos em curso.", pcm: "More work dey come." },
-  "New projects land here as they go live. If you want in on one — or have something of your own — we answer every message.": {
+  "New projects land here as they go live. If you want in on one, or have something of your own, we answer every message.": {
     es: "Aquí publicamos los proyectos cuando están disponibles. Si quieres participar en uno o tienes una idea propia, respondemos a todos los mensajes.",
     fr: "Les nouveaux projets apparaissent ici dès leur lancement. Si vous souhaitez participer ou proposer votre idée, nous répondons à chaque message.",
     de: "Neue Projekte erscheinen hier, sobald sie starten. Wenn du mitmachen oder etwas Eigenes vorschlagen möchtest, beantworten wir jede Nachricht.",
     pt: "Os novos projetos aparecem aqui quando são lançados. Se quiser participar ou tiver uma ideia sua, respondemos a todas as mensagens.",
     pcm: "New projects go show here as dem launch. If you wan join or get your own idea, we dey reply every message.",
   },
-  "Live site — designed, engineered and shipped in the open. Every project here is open to contributors who want a real thing to work on.": {
+  "Live site. Designed, engineered and shipped in the open. Every project here is open to contributors who want a real thing to work on.": {
     es: "Productos en vivo, diseñados, desarrollados y publicados abiertamente. Cada proyecto está abierto a colaboradores que quieran trabajar en algo real.",
     fr: "Des produits en ligne, conçus, développés et publiés au grand jour. Chaque projet est ouvert aux personnes qui veulent travailler sur du concret.",
     de: "Live-Produkte, offen gestaltet, entwickelt und veröffentlicht. Jedes Projekt steht allen offen, die an etwas Echtem mitarbeiten möchten.",
@@ -119,12 +122,12 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
   "Pick an open project and help make it better. There’s room for you here.": { es: "Elige un proyecto abierto y ayúdanos a mejorarlo. Aquí hay sitio para ti.", fr: "Choisissez un projet ouvert et aidez-nous à l’améliorer. Vous avez votre place ici.", de: "Such dir ein offenes Projekt aus und hilf, es besser zu machen. Hier ist Platz für dich.", pt: "Escolha um projeto aberto e ajude a melhorá-lo. Há espaço para si aqui.", pcm: "Choose one open project make you help improve am. You get space here." },
   "Work with us,": { es: "Trabaja con nosotros,", fr: "Travaillons ensemble,", de: "Arbeite mit uns,", pt: "Trabalhe connosco,", pcm: "Work with us," },
   "or join us": { es: "o únete a nosotros", fr: "ou rejoignez-nous", de: "oder komm dazu", pt: "ou junte-se a nós", pcm: "or join us" },
-  "One address reaches everyone in the collective — whether you want to build on something we've shipped, hand us a problem, or start contributing.": {
+  "One address reaches everyone in the collective, whether you want to build on something we've shipped, hand us a problem, or start contributing.": {
     es: "Una sola dirección llega a todo el colectivo, tanto si quieres ampliar algo que ya publicamos, proponernos un problema o empezar a contribuir.",
     fr: "Une seule adresse permet de joindre tout le collectif : pour prolonger un projet livré, nous confier un problème ou commencer à contribuer.",
-    de: "Eine Adresse erreicht das ganze Kollektiv – ob du auf einem veröffentlichten Projekt aufbauen, uns ein Problem geben oder mitarbeiten möchtest.",
-    pt: "Um único endereço chega a todo o coletivo — para continuar algo que lançámos, propor um problema ou começar a contribuir.",
-    pcm: "One address go reach everybody for the collective — whether you wan build on wetin we don ship, bring us a problem, or start contributing.",
+    de: "Eine Adresse erreicht das ganze Kollektiv, ob du auf einem veröffentlichten Projekt aufbauen, uns ein Problem geben oder mitarbeiten möchtest.",
+    pt: "Um único endereço chega a todo o coletivo, para continuar algo que lançámos, propor um problema ou começar a contribuir.",
+    pcm: "One address go reach everybody for the collective, whether you wan build on wetin we don ship, bring us a problem, or start contributing.",
   },
   "Open to:": { es: "Abiertos a:", fr: "Ouverts à :", de: "Offen für:", pt: "Disponíveis para:", pcm: "We dey open to:" },
   "collaborations, contract work, open-source contributions, and people who want a real project to learn on.": {
@@ -189,17 +192,17 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
     pt: "Queremos que as pessoas compreendam o que construímos, melhorem e usem esse conhecimento para criar o que vem a seguir. Tudo o que lançamos pode ser lido, bifurcado e debatido.",
     pcm: "We want people to understand wetin we build, improve am, and use the knowledge build wetin come next. Everything we ship make people read am, fork am and discuss am.",
   },
-  "What you can show beats what you can do — so people without the right school never get the first look.": { es: "Lo que puedes demostrar pesa más que lo que sabes hacer; sin la escuela adecuada, muchos ni siquiera tienen una primera oportunidad.", fr: "Ce que l’on peut montrer compte plus que ce que l’on sait faire : sans la bonne école, beaucoup n’ont même pas leur première chance.", de: "Was du vorweisen kannst, zählt mehr als dein Können – ohne die richtige Schule bekommen viele nicht einmal die erste Chance.", pt: "O que se consegue mostrar vale mais do que aquilo que se sabe fazer — sem a escola certa, muitos nem têm uma primeira oportunidade.", pcm: "Wetin you fit show pass wetin you fit do — without correct school, some people no even get first chance." },
+  "What you can show beats what you can do, so people without the right school never get the first look.": { es: "Lo que puedes demostrar pesa más que lo que sabes hacer; sin la escuela adecuada, muchos ni siquiera tienen una primera oportunidad.", fr: "Ce que l’on peut montrer compte plus que ce que l’on sait faire : sans la bonne école, beaucoup n’ont même pas leur première chance.", de: "Was du vorweisen kannst, zählt mehr als dein Können. Ohne die richtige Schule bekommen viele nicht einmal die erste Chance.", pt: "O que se consegue mostrar vale mais do que aquilo que se sabe fazer. Sem a escola certa, muitos nem têm uma primeira oportunidade.", pcm: "Wetin you fit show pass wetin you fit do, so without correct school, some people no even get first chance." },
   "The stack that teaches you fastest is priced like the job you're trying to get.": { es: "Las herramientas que más rápido te enseñan cuestan tanto como el trabajo al que aspiras.", fr: "Les outils qui vous apprennent le plus vite coûtent aussi cher que le métier que vous visez.", de: "Die Tools, mit denen du am schnellsten lernst, kosten so viel wie der Job, den du anstrebst.", pt: "As ferramentas que ensinam mais depressa custam tanto como o emprego que procura.", pcm: "The tools wey fit teach you fast cost as much as the job wey you dey try get." },
-  "Learn to use it, never to understand it. The machinery stays behind glass, and so does the knowledge.": { es: "Aprende a usarlo, nunca a entenderlo. La maquinaria queda tras el cristal, y también el conocimiento.", fr: "Apprenez à l’utiliser, jamais à le comprendre. La machine reste derrière une vitre, tout comme le savoir.", de: "Lerne, es zu bedienen, aber nicht zu verstehen. Die Technik bleibt hinter Glas – und das Wissen auch.", pt: "Aprenda a usar, nunca a compreender. A máquina fica atrás do vidro, assim como o conhecimento.", pcm: "Dem teach you how to use am, no be how to understand am. The machine stay behind glass, and the knowledge too." },
-  "A path into engineering needs somewhere real to start — a first shipped thing, not another tutorial.": { es: "Un camino hacia la ingeniería necesita un punto de partida real: un primer proyecto publicado, no otro tutorial.", fr: "Pour entrer dans l’ingénierie, il faut un vrai point de départ : un premier projet livré, pas un tutoriel de plus.", de: "Der Einstieg in die Technik braucht einen echten Anfang – ein erstes veröffentlichtes Projekt statt noch eines Tutorials.", pt: "Um caminho para a engenharia precisa de um começo real — um primeiro projeto lançado, não mais um tutorial.", pcm: "Road enter engineering need real place to start — first thing wey you ship, no be another tutorial." },
+  "Learn to use it, never to understand it. The machinery stays behind glass, and so does the knowledge.": { es: "Aprende a usarlo, nunca a entenderlo. La maquinaria queda tras el cristal, y también el conocimiento.", fr: "Apprenez à l’utiliser, jamais à le comprendre. La machine reste derrière une vitre, tout comme le savoir.", de: "Lerne, es zu bedienen, aber nicht zu verstehen. Die Technik bleibt hinter Glas, und das Wissen auch.", pt: "Aprenda a usar, nunca a compreender. A máquina fica atrás do vidro, assim como o conhecimento.", pcm: "Dem teach you how to use am, no be how to understand am. The machine stay behind glass, and the knowledge too." },
+  "A path into engineering needs somewhere real to start: a first shipped thing, not another tutorial.": { es: "Un camino hacia la ingeniería necesita un punto de partida real: un primer proyecto publicado, no otro tutorial.", fr: "Pour entrer dans l’ingénierie, il faut un vrai point de départ : un premier projet livré, pas un tutoriel de plus.", de: "Der Einstieg in die Technik braucht einen echten Anfang: ein erstes veröffentlichtes Projekt statt noch eines Tutorials.", pt: "Um caminho para a engenharia precisa de um começo real: um primeiro projeto lançado, não mais um tutorial.", pcm: "Road enter engineering need real place to start: first thing wey you ship, no be another tutorial." },
   "The free tier, catalogued.": { es: "El nivel gratuito, catalogado.", fr: "Les offres gratuites, répertoriées.", de: "Der Free-Tier-Katalog.", pt: "Os planos gratuitos, catalogados.", pcm: "Free tier, arranged." },
-  "A working reference to the services that give engineers a real free tier — what each one provides, and the limit worth knowing before you depend on it. Written as short articles; drawn from free-for.dev and checked on 16 November 2026.": {
+  "A working reference to the services that give engineers a real free tier: what each one provides, and the limit worth knowing before you depend on it. Written as short articles; drawn from free-for.dev and checked on 16 November 2026.": {
     es: "Una guía práctica de servicios con un nivel gratuito útil para ingeniería: qué ofrece cada uno y qué límite conviene conocer antes de depender de él. Basada en free-for.dev y revisada el 16 de noviembre de 2026.",
     fr: "Un guide pratique des services proposant une vraie offre gratuite aux ingénieurs : ce qu’elle comprend et les limites à connaître avant de s’y fier. Rédigé à partir de free-for.dev et vérifié le 16 novembre 2026.",
     de: "Ein praktischer Überblick über Dienste mit einem echten kostenlosen Tarif für Engineering: Leistungen und wichtige Grenzen. Aus free-for.dev zusammengestellt und am 16. November 2026 geprüft.",
     pt: "Um guia prático dos serviços com um plano gratuito útil para engenharia: o que cada um oferece e que limites conhecer antes de depender dele. Baseado no free-for.dev e verificado em 16 de novembro de 2026.",
-    pcm: "One useful guide to services wey give engineers real free tier — wetin each one offer and the limit to know before you depend on am. From free-for.dev, checked 16 November 2026.",
+    pcm: "One useful guide to services wey give engineers real free tier: wetin each one offer and the limit to know before you depend on am. From free-for.dev, checked 16 November 2026.",
   },
   "Reference": { es: "Referencia", fr: "Référence", de: "Referenz", pt: "Referência", pcm: "Reference" },
   "Checked 16 November 2026": { es: "Revisado el 16 de noviembre de 2026", fr: "Vérifié le 16 novembre 2026", de: "Geprüft am 16. November 2026", pt: "Verificado em 16 de novembro de 2026", pcm: "Checked 16 November 2026" },
@@ -208,45 +211,47 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
   "Source:": { es: "Fuente:", fr: "Source :", de: "Quelle:", pt: "Fonte:", pcm: "Source:" },
   "Skip to content": { es: "Saltar al contenido", fr: "Aller au contenu", de: "Zum Inhalt springen", pt: "Saltar para o conteúdo", pcm: "Skip go content" },
   "Work with us, or join us.": { es: "Trabaja con nosotros o únete al equipo.", fr: "Travaillons ensemble ou rejoignez-nous.", de: "Arbeite mit uns oder mach mit.", pt: "Trabalhe connosco ou junte-se a nós.", pcm: "Work with us or join us." },
+  "Reach Out": { es: "Contacta con nosotros", fr: "Contactez-nous", de: "Melde dich", pt: "Contacte-nos", pcm: "Reach out" },
+  "If needed, you can contact us less often.": { es: "Si lo necesitas, puedes contactarnos con menos frecuencia.", fr: "Si besoin, vous pouvez nous contacter moins souvent.", de: "Bei Bedarf kannst du uns auch seltener kontaktieren.", pt: "Se precisar, pode contactar-nos com menos frequência.", pcm: "If you need am, you fit contact us less often." },
   "What are you working on?": { es: "¿En qué estás trabajando?", fr: "Sur quoi travaillez-vous ?", de: "Woran arbeitest du?", pt: "Em que está a trabalhar?", pcm: "Wetin you dey work on?" },
   "Send a note": { es: "Enviar mensaje", fr: "Envoyer un message", de: "Nachricht senden", pt: "Enviar mensagem", pcm: "Send message" },
   "Sherwood": { es: "Sherwood", fr: "Sherwood", de: "Sherwood", pt: "Sherwood", pcm: "Sherwood" },
-  "Buy a floor under a stock token, keep every gain above it, and settle against prices read from the chain. If the price never falls through, you simply keep your upside.": {
+  "Buy a floor under a stock token, keep every gain above it, and settle against prices read from the chain. If the price never falls through, you keep your upside.": {
     es: "Establece un mínimo para un token de acciones, conserva las ganancias por encima y liquida según los precios registrados en la cadena. Si el precio nunca cae por debajo, conservas toda la subida.",
     fr: "Fixez un plancher pour un jeton d’action, gardez les gains au-dessus et réglez selon les prix lus sur la chaîne. Si le prix ne passe jamais sous ce seuil, vous conservez toute la hausse.",
     de: "Lege einen Mindestwert für einen Aktien-Token fest, behalte alle Gewinne darüber und rechne anhand der On-Chain-Preise ab. Fällt der Preis nie darunter, bleibt dein gesamter Gewinn erhalten.",
     pt: "Defina um limite mínimo para um token de ações, mantenha os ganhos acima dele e liquide com base nos preços registados na cadeia. Se o preço nunca cair abaixo, conserva toda a valorização.",
     pcm: "Set floor for stock token, keep every gain above am, and settle with prices wey chain read. If price no fall pass the floor, you keep all your upside.",
   },
-  "Send and receive Zcash by a name instead of an address, with payment requests that only the two people involved can read — including from the app's own server.": {
-    es: "Envía y recibe Zcash usando un nombre en vez de una dirección, con solicitudes de pago que solo pueden leer las dos personas implicadas, incluso desde el servidor de la aplicación.",
-    fr: "Envoyez et recevez du Zcash avec un nom plutôt qu’une adresse. Seules les deux personnes concernées peuvent lire les demandes de paiement, même depuis le serveur de l’application.",
-    de: "Sende und empfange Zcash über einen Namen statt einer Adresse. Zahlungsanfragen sind nur für die beiden Beteiligten lesbar – selbst für den Server der App.",
-    pt: "Envie e receba Zcash usando um nome em vez de um endereço. Só as duas pessoas envolvidas conseguem ler os pedidos de pagamento, até mesmo a partir do servidor da aplicação.",
-    pcm: "Send and receive Zcash with name instead of address. Only the two people involved fit read payment request, even from the app server.",
+  "Send and receive Zcash by a name instead of an address. Payment requests are readable only by the two people involved, never by the app's own server.": {
+    es: "Envía y recibe Zcash usando un nombre en vez de una dirección. Solo las dos personas implicadas pueden leer las solicitudes de pago, nunca el servidor de la aplicación.",
+    fr: "Envoyez et recevez du Zcash avec un nom plutôt qu’une adresse. Seules les deux personnes concernées peuvent lire les demandes de paiement, jamais le serveur de l’application.",
+    de: "Sende und empfange Zcash über einen Namen statt einer Adresse. Zahlungsanfragen können nur die beiden Beteiligten lesen, nie der Server der App.",
+    pt: "Envie e receba Zcash usando um nome em vez de um endereço. Só as duas pessoas envolvidas conseguem ler os pedidos de pagamento, nunca o servidor da aplicação.",
+    pcm: "Send and receive Zcash with name instead of address. Only the two people involved fit read payment request, never the app server.",
   },
-  "Condition is parametric insurance on Midnight. Policy terms and trigger events live on the public ledger. Who claimed — and the proof that their settlement was fair — never does.": {
-    es: "Condition ofrece seguros paramétricos en Midnight. Las condiciones de la póliza y los eventos que la activan viven en el registro público. Quién reclamó y la prueba de que el pago fue justo permanecen privados.",
-    fr: "Condition propose une assurance paramétrique sur Midnight. Les conditions et les événements déclencheurs figurent sur le registre public. L’identité des demandeurs et la preuve d’un règlement équitable restent privées.",
-    de: "Condition ist eine parametrische Versicherung auf Midnight. Vertragsbedingungen und Auslöser stehen im öffentlichen Ledger. Wer einen Anspruch stellt und der Nachweis einer fairen Auszahlung bleiben privat.",
-    pt: "Condition é um seguro paramétrico na Midnight. Os termos da apólice e os eventos acionadores ficam no registo público. Quem fez o pedido e a prova de que a liquidação foi justa permanecem privados.",
-    pcm: "Condition na parametric insurance for Midnight. Policy terms and trigger events dey on public ledger. Who claim and proof say settlement fair no dey public.",
+  "Condition is parametric insurance on Midnight. The public ledger holds the policy terms and trigger events. It records neither who claimed nor the proof that their settlement was fair.": {
+    es: "Condition ofrece seguros paramétricos en Midnight. El registro público contiene las condiciones de la póliza y los eventos que la activan. No registra quién reclamó ni la prueba de que su liquidación fuera justa.",
+    fr: "Condition propose une assurance paramétrique sur Midnight. Le registre public contient les conditions et les événements déclencheurs. Il ne consigne ni l’identité des demandeurs ni la preuve d’un règlement équitable.",
+    de: "Condition ist eine parametrische Versicherung auf Midnight. Der öffentliche Ledger enthält Vertragsbedingungen und Auslöser. Er verzeichnet weder, wer einen Anspruch stellt, noch den Nachweis einer fairen Auszahlung.",
+    pt: "Condition é um seguro paramétrico na Midnight. O registo público contém os termos da apólice e os eventos acionadores. Não regista quem fez o pedido nem a prova de que a liquidação foi justa.",
+    pcm: "Condition na parametric insurance for Midnight. Public ledger hold policy terms and trigger events. E no record who claim or proof say settlement fair.",
   },
-  "Exetazo reads the terms of service for you, then shows the clauses that could cost you money, your data, or your right to sue. Every flag comes with the exact sentence it came from — so you can check it yourself.": {
+  "Exetazo reads the terms of service and shows the clauses that could cost you money, your data, or your right to sue. Every flag includes the exact sentence it came from, so you can check it yourself.": {
     es: "Exetazo lee las condiciones del servicio y señala las cláusulas que podrían costarte dinero, tus datos o el derecho a demandar. Cada alerta incluye la frase exacta para que puedas comprobarla.",
     fr: "Exetazo lit les conditions d’utilisation et repère les clauses qui peuvent coûter de l’argent, des données ou le droit d’agir en justice. Chaque alerte cite la phrase exacte pour vérification.",
     de: "Exetazo liest Nutzungsbedingungen und markiert Klauseln, die Geld, Daten oder das Recht auf Klage kosten können. Jeder Hinweis enthält den genauen Satz zum Nachprüfen.",
     pt: "Exetazo lê os termos de serviço e destaca cláusulas que podem custar dinheiro, dados ou o direito de processar. Cada alerta inclui a frase exata para que possa confirmar.",
     pcm: "Exetazo read service terms for you and show clauses wey fit cost money, data, or your right to sue. Every warning show the exact sentence make you check am yourself.",
   },
-  "A succession layer for tokenized real-world assets — because a contract outlives its account holder.": {
+  "A succession layer for tokenized real-world assets. A contract outlives its account holder.": {
     es: "Una capa de sucesión para activos del mundo real tokenizados, porque un contrato sobrevive a quien posee la cuenta.",
     fr: "Une couche de succession pour les actifs réels tokenisés, car un contrat peut survivre à son titulaire.",
-    de: "Eine Nachfolgeschicht für tokenisierte reale Vermögenswerte – denn ein Vertrag überdauert seinen Kontoinhaber.",
-    pt: "Uma camada sucessória para ativos do mundo real tokenizados — porque um contrato sobrevive ao titular da conta.",
-    pcm: "Succession layer for tokenized real-world assets — contract fit live pass the account owner.",
+    de: "Eine Nachfolgeschicht für tokenisierte reale Vermögenswerte. Ein Vertrag überdauert seinen Kontoinhaber.",
+    pt: "Uma camada sucessória para ativos do mundo real tokenizados. Um contrato sobrevive ao titular da conta.",
+    pcm: "Succession layer for tokenized real-world assets. Contract fit live pass the account owner.",
   },
-  "Haqi investigates live air-quality data across scattered sources and answers with a one-glance verdict a 14-year-old understands, plus the weighted evidence chain behind it, every receipt logged.": {
+  "Haqi investigates live air-quality data across scattered sources and returns a one-glance verdict a 14-year-old can understand. A weighted evidence chain backs it, and every receipt is logged.": {
     es: "Haqi analiza datos de calidad del aire en tiempo real de distintas fuentes y ofrece un veredicto claro que entiende alguien de 14 años, junto con la evidencia ponderada y cada dato registrado.",
     fr: "Haqi analyse des données de qualité de l’air en direct provenant de sources dispersées et donne un verdict compréhensible au premier regard, même à 14 ans, avec les preuves pondérées et chaque source enregistrée.",
     de: "Haqi untersucht aktuelle Luftqualitätsdaten aus verschiedenen Quellen und liefert ein klares Urteil, das auch 14-Jährige verstehen, samt gewichteter Beweiskette und protokollierten Belegen.",
@@ -256,7 +261,7 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
   "Your name": { es: "Tu nombre", fr: "Votre nom", de: "Dein Name", pt: "O seu nome", pcm: "Your name" },
   "Email placeholder": { es: "tu@ejemplo.com", fr: "vous@exemple.com", de: "du@beispiel.de", pt: "voce@exemplo.com", pcm: "you@example.com" },
   "You": { es: "Tú", fr: "Vous", de: "Du", pt: "Você", pcm: "You" },
-  "Live products from Baseline — designed, engineered and shipped in the open. Every project here is open to contributors who want a real thing to work on.": {
+  "Live products from Baseline. Designed, engineered and shipped in the open. Every project here is open to contributors who want a real thing to work on.": {
     es: "Productos de Baseline en directo, diseñados, desarrollados y publicados abiertamente. Cada proyecto está abierto a quienes quieran trabajar en algo real.",
     fr: "Des produits Baseline en ligne, conçus, développés et publiés au grand jour. Chaque projet est ouvert aux personnes qui veulent travailler sur du concret.",
     de: "Live-Produkte von Baseline, offen gestaltet, entwickelt und veröffentlicht. Jedes Projekt steht allen offen, die an etwas Echtem mitarbeiten möchten.",
@@ -295,6 +300,14 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
     pt: "em primeiro lugar, criando também espaço para profissionais experientes colaborarem, pesquisarem e continuarem a crescer.",
     pcm: "first, while experienced people still get room to work together, research and grow.",
   },
+  "It's not your fault, It looks like mom has been cleaning our website again so we can't find this page at the moment.": {
+    es: "No es culpa tuya. Parece que mamá ha estado limpiando nuestra web otra vez, así que no encontramos esta página por ahora.",
+    fr: "Ce n’est pas votre faute. On dirait que maman a encore fait le ménage sur notre site, alors on ne trouve pas cette page pour le moment.",
+    de: "Es ist nicht deine Schuld. Sieht aus, als hätte Mama unsere Website wieder aufgeräumt, deshalb können wir diese Seite gerade nicht finden.",
+    pt: "Não é culpa sua. Parece que a mãe andou a limpar o nosso site outra vez, por isso não encontramos esta página de momento.",
+    pcm: "No be your fault. E be like mama don clean our website again, so we no fit find this page for now.",
+  },
+  "Back to home": { es: "Volver al inicio", fr: "Retour à l’accueil", de: "Zurück zur Startseite", pt: "Voltar ao início", pcm: "Go back home" },
 };
 
 type I18nContextValue = { language: Language; setLanguage: (language: Language) => void; t: (english: string) => string };

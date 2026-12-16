@@ -12,13 +12,13 @@ export default function CustomMouseCursor() {
     const cursor = new CustomCursor({
       innerSize: 9,
       outerSize: 24,
-      innerColor: "#000000",
-      outerColor: "rgba(0, 0, 0, 0.55)",
+      innerColor: "oklch(0.955 0.008 90)",
+      outerColor: "oklch(0.955 0.008 90 / 0.55)",
       smoothness: 0.24,
       hideDefault: true,
     });
     const trail = new Trail({
-      color: "oklch(0.78 0.13 174 / 0.28)",
+      color: "oklch(0.82 0.13 174 / 0.34)",
       size: 3,
       length: 10,
       decay: 0.14,

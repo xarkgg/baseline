@@ -2,10 +2,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import Home from "./home";
+import NotFound from "./not-found";
 import Project from "./project";
-import Work from "./work";
-import Resources from "./resources";
-import Contacts from "./contacts";
+import Publications from "./publications";
 import Team from "./team";
 import CustomMouseCursor from "./components/CustomMouseCursor";
 import "./styles.css";
@@ -15,12 +14,11 @@ const path = window.location.pathname.replace(/\/+$/, "") || "/";
 const projectMatch = path.match(/^\/project\/([^/]+)$/);
 
 function Page() {
+  if (path === "/") return <Home />;
   if (projectMatch) return <Project slug={decodeURIComponent(projectMatch[1] ?? "")} />;
-  if (path === "/work") return <Work />;
-  if (path === "/resources") return <Resources />;
-  if (path === "/contact") return <Contacts />;
+  if (path === "/publications" || path === "/resources") return <Publications />;
   if (path === "/team") return <Team />;
-  return <Home />;
+  return <NotFound />;
 }
 
 createRoot(document.getElementById("root")!).render(

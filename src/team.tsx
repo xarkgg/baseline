@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ArrowRight, Check, ChevronUp, GitBranchPlus, Github, Plus, UserRoundCheck, Warehouse } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Check, ChevronUp, GitBranchPlus, Github, UserRoundCheck, Warehouse, X } from "lucide-react";
 
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -52,6 +52,17 @@ const people = [
     twitter: "https://x.com/playmaster001",
     site: "https://github.com/mhizer-fatai",
   },
+  {
+    username: "furieeee",
+    tone: "yellow",
+    name: "Chuka Nelson",
+    photo: "/furiee.jpeg",
+    cover: "/fur.jpeg",
+    email: "nelson@baseline.dev",
+    github: "https://github.com/furieeee",
+    twitter: "https://x.com/Furi_ee",
+    site: "https://github.com/furieeee",
+  },
 ];
 
 type GitHubStats = { repositories: number; contributions: number; followers: number };
@@ -76,9 +87,13 @@ async function fetchGitHubStats(username: string, signal: AbortSignal): Promise<
 export default function Team() {
   const { t } = useI18n();
   const [githubStats, setGithubStats] = useState<Record<string, GitHubStats | null>>({});
+  const [activeUsername, setActiveUsername] = useState<string | null>(null);
+  const [closing, setClosing] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const activePerson = people.find((person) => person.username === activeUsername) ?? null;
+  const activeStats = activePerson ? githubStats[activePerson.username] : null;
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollTopRendered, setScrollTopRendered] = useState(false);
-  const [scrollTopExiting, setScrollTopExiting] = useState(false);
 
   useEffect(() => {
     AOS.init({
@@ -91,7 +106,7 @@ export default function Team() {
   }, []);
 
   useEffect(() => {
-    document.title = `${t("The people")} | Baseline`;
+    document.title = `${t("Team")} | Baseline`;
   }, [t]);
 
   useEffect(() => {
@@ -104,13 +119,8 @@ export default function Team() {
   }, []);
 
   useEffect(() => {
-    if (showScrollTop) {
-      setScrollTopRendered(true);
-      setScrollTopExiting(false);
-    } else if (scrollTopRendered) {
-      setScrollTopExiting(true);
-    }
-  }, [showScrollTop, scrollTopRendered]);
+    if (showScrollTop) setScrollTopRendered(true);
+  }, [showScrollTop]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -129,84 +139,146 @@ export default function Team() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!activePerson) return;
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+
+    const { body } = document;
+    const previousOverflow = body.style.overflow;
+    const previousPadding = body.style.paddingRight;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    body.style.overflow = "hidden";
+    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+
+    return () => {
+      body.style.overflow = previousOverflow;
+      body.style.paddingRight = previousPadding;
+    };
+  }, [activePerson]);
+
+  function closePerson() {
+    if (closing) return;
+    setClosing(true);
+  }
+
+  function finishClose() {
+    const dialog = dialogRef.current;
+    if (dialog?.open) dialog.close();
+    setClosing(false);
+    setActiveUsername(null);
+  }
+
   return (
     <main className="team-page">
       <SiteHeader />
-      <section className="team-hero">
-        <div className="team-hero-inner content-wrap">
-          <h1 data-aos="zoom-in-up">{t("The people")}<span>.</span></h1>
-          <p data-aos="fade-up" data-aos-delay="100">{t("Four of us to start. Room for you, too.")}</p>
+      <section className="team-members content-wrap" aria-label={t("Team")}>
+        <h1 className="team-title">{t("Meet the team")}</h1>
+
+        <div className="team-tiles">
+          {people.map((person, index) => (
+            <button
+              className={`team-tile tone-${person.tone}`}
+              key={person.username}
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={`${person.name}, ${t("Open profile")}`}
+              onClick={() => {
+                setClosing(false);
+                setActiveUsername(person.username);
+              }}
+              data-aos="fade-up"
+              data-aos-delay={index * 80}
+              data-aos-duration="700"
+            >
+              <span className="team-tile-cover">
+                <span className="team-tile-image" style={{ backgroundImage: `url(${person.cover})` }} />
+              </span>
+              <span className="team-tile-avatar" style={{ backgroundImage: `url(${person.photo})` }} />
+              <span className="team-tile-name">{person.name}</span>
+              <span className="team-tile-handle">@{person.username}</span>
+            </button>
+          ))}
         </div>
       </section>
-      <section className="team-members content-wrap" aria-label={t("The people")}>
-        <div className="insight-cards">
-          {people.map((person, index) => {
-            const stats = githubStats[person.username];
-            return (
-              <article className={`insight-card tone-${person.tone}`} key={person.username} data-aos={["fade-up-right", "fade-up", "zoom-in-up", "fade-up-left"][index % 4]} data-aos-delay={index * 100} data-aos-duration="800">
-                <div className="insight-card-image" style={{ backgroundImage: `url(${person.cover})` }} />
-                <div className="insight-card-avatar"><img src={person.photo} alt="" loading="lazy" /></div>
-                <div className="insight-card-profile">
-                  <div className="insight-card-person">
-                    <strong>
-                      <a className="insight-card-name" href={person.github} target="_blank" rel="noreferrer" aria-label={`${person.name} on GitHub`}>{person.name}</a>
-                    </strong>
-                    <span>@{person.username}</span>
-                  </div>
-                  <div className="team-card-actions">
-                    {person.twitter && <a className="team-card-github team-card-x" href={person.twitter} target="_blank" rel="noreferrer" aria-label={`${person.name} on X`}><img src="/x-logo.png" alt="" /></a>}
-                    <a className="team-card-github" href={person.github} target="_blank" rel="noreferrer" aria-label={`${person.name} on GitHub`}><Github aria-hidden="true" /></a>
-                    <a className="insight-card-open" href={person.site} target="_blank" rel="noreferrer">{t("Visit")}</a>
-                  </div>
-                </div>
-                <div className="insight-card-divider" aria-hidden="true" />
-                <div className="insight-card-stats">
-                  <div><strong className="insight-card-repositories-value"><Warehouse aria-hidden="true" />{stats?.repositories.toLocaleString() ?? "—"}</strong><span>{t("Repositories")}</span></div>
-                  <div><strong className="insight-card-contributions-value"><GitBranchPlus aria-hidden="true" />{stats?.contributions.toLocaleString() ?? "—"}</strong><span>{t("Contributions")}</span></div>
-                  <div><strong className="insight-card-followers-value"><UserRoundCheck aria-hidden="true" />{stats?.followers.toLocaleString() ?? "—"}</strong><span>{t("Followers")}</span></div>
-                </div>
-                <a className="insight-card-contact" href={`mailto:${person.email}`}>
-                  <span className="insight-card-contact-icon">
-                    <ArrowRight className="insight-card-contact-arrow" aria-hidden="true" />
-                    <Check className="insight-card-contact-check" aria-hidden="true" />
-                  </span>
-                  <span className="insight-card-contact-label">{t("Get in Touch")}</span>
-                  <span className="insight-card-contact-email">{person.email}</span>
-                </a>
-              </article>
-            );
-          })}
-          <article className="insight-card team-invite-card" data-aos="zoom-in-up" data-aos-delay="400" data-aos-duration="800">
-            <div className="insight-card-image team-invite-cover" />
-            <div className="insight-card-avatar team-invite-avatar"><Plus aria-hidden="true" /></div>
+
+      {activePerson && (
+        <dialog
+          ref={dialogRef}
+          className={`team-dialog${closing ? " is-closing" : ""}`}
+          aria-label={activePerson.name}
+          onCancel={(event) => {
+            event.preventDefault();
+            closePerson();
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            closePerson();
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closePerson();
+          }}
+          onTransitionEnd={(event) => {
+            if (!closing) return;
+            if (event.target !== event.currentTarget) return;
+            if (event.propertyName !== "opacity") return;
+            finishClose();
+          }}
+        >
+          <button className="team-dialog-close" type="button" aria-label={t("Close profile")} onClick={closePerson}>
+            <X aria-hidden="true" />
+          </button>
+          <article className={`insight-card tone-${activePerson.tone}`}>
+            <div className="insight-card-image" style={{ backgroundImage: `url(${activePerson.cover})` }} />
+            <div className="insight-card-avatar"><img src={activePerson.photo} alt="" loading="lazy" /></div>
             <div className="insight-card-profile">
-              <div className="insight-card-person"><strong>{t("You")}</strong><span>{t("Build with us")}</span></div>
-              <a className="insight-card-open" href="/work">{t("Explore")}</a>
+              <div className="insight-card-person">
+                <strong>
+                  <a className="insight-card-name" href={activePerson.github} target="_blank" rel="noreferrer" aria-label={`${activePerson.name} on GitHub`}>{activePerson.name}</a>
+                </strong>
+                <span>@{activePerson.username}</span>
+              </div>
+              <div className="team-card-actions">
+                {activePerson.twitter && <a className="team-card-github team-card-x" href={activePerson.twitter} target="_blank" rel="noreferrer" aria-label={`${activePerson.name} on X`}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg></a>}
+                <a className="team-card-github" href={activePerson.github} target="_blank" rel="noreferrer" aria-label={`${activePerson.name} on GitHub`}><Github aria-hidden="true" /></a>
+                <a className="insight-card-open" href={activePerson.site} target="_blank" rel="noreferrer">{t("Visit")}</a>
+              </div>
             </div>
             <div className="insight-card-divider" aria-hidden="true" />
-            <p className="team-invite-message">{t("Pick an open project and help make it better. There’s room for you here.")}</p>
-            <a className="insight-card-contact" href="mailto:hello@ourbaseline.xyz">
+            <div className="insight-card-stats">
+              <div><strong className="insight-card-repositories-value"><Warehouse aria-hidden="true" />{activeStats?.repositories.toLocaleString() ?? "…"}</strong><span>{t("Repositories")}</span></div>
+              <div><strong className="insight-card-contributions-value"><GitBranchPlus aria-hidden="true" />{activeStats?.contributions.toLocaleString() ?? "…"}</strong><span>{t("Contributions")}</span></div>
+              <div><strong className="insight-card-followers-value"><UserRoundCheck aria-hidden="true" />{activeStats?.followers.toLocaleString() ?? "…"}</strong><span>{t("Followers")}</span></div>
+            </div>
+            <a className="insight-card-contact" href={`mailto:${activePerson.email}`}>
               <span className="insight-card-contact-icon">
                 <ArrowRight className="insight-card-contact-arrow" aria-hidden="true" />
                 <Check className="insight-card-contact-check" aria-hidden="true" />
               </span>
               <span className="insight-card-contact-label">{t("Get in Touch")}</span>
-              <span className="insight-card-contact-email">hello@ourbaseline.xyz</span>
+              <span className="insight-card-contact-email">{activePerson.email}</span>
             </a>
           </article>
-        </div>
-      </section>
+        </dialog>
+      )}
+
       <SiteFooter />
       {scrollTopRendered && (
         <button
-          className={`scroll-top-button${scrollTopExiting ? " is-exiting" : ""}`}
+          className={`scroll-top-button${showScrollTop ? " is-visible" : ""}`}
           type="button"
           aria-label={t("Scroll to top")}
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          onAnimationEnd={(event) => {
-            if (event.animationName !== "scroll-top-out") return;
-            setScrollTopRendered(false);
-            setScrollTopExiting(false);
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            })
+          }
+          onTransitionEnd={(event) => {
+            if (event.target !== event.currentTarget) return;
+            if (event.propertyName !== "opacity") return;
+            if (!showScrollTop) setScrollTopRendered(false);
           }}
         >
           <ChevronUp aria-hidden="true" />

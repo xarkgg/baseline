@@ -6,7 +6,7 @@
  * dependency on the package registry. Only changes from upstream: the SCSS
  * import is dropped (styles live in `aos.css`), the lodash throttle /
  * debounce helpers are inlined below, and `handleScroll` reveals what is left
- * once the page bottoms out — upstream can never reveal a block that sits
+ * once the page bottoms out: upstream can never reveal a block that sits
  * inside the final `offset` strip of the document.
  */
 
