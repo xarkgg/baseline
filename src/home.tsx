@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 
+import ScrambleText from "@/components/ScrambleText";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useI18n } from "@/i18n";
@@ -18,8 +19,11 @@ export default function Home() {
       <SiteHeader />
 
       <section className="index-intro content-wrap">
-        <h1 className="index-title">
-          {t("Engineering programs and products that set rules for LLMs.")}
+        <h1
+          className="index-title"
+          aria-label={t("Engineering programs and products that set rules for LLMs.")}
+        >
+          <ScrambleText text={t("Engineering programs and products that set rules for LLMs.")} />
         </h1>
       </section>
 

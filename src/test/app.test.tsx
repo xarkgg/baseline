@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import Home from "@/home";
 import { I18nProvider } from "@/i18n";
 import NotFound from "@/not-found";
+import Publications, { PublicationCategoryPage } from "@/publications";
 
 describe("Home", () => {
   it("renders the index heading", () => {
@@ -52,5 +53,47 @@ describe("NotFound", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Back to home/i })).toHaveAttribute("href", "/");
     expect(document.querySelectorAll(".not-found-box")).toHaveLength(175);
+  });
+});
+
+describe("Publications", () => {
+  it("shows the three subcategory cards as links", () => {
+    render(
+      <I18nProvider>
+        <Publications />
+      </I18nProvider>,
+    );
+
+    expect(screen.getByRole("link", { name: /Papers/i })).toHaveAttribute("href", "/publications/papers");
+    expect(screen.getByRole("link", { name: /Reports/i })).toHaveAttribute("href", "/publications/reports");
+    expect(screen.getByRole("link", { name: /Resources/i })).toHaveAttribute("href", "/publications/resources");
+    expect(document.querySelectorAll(".resource-card")).toHaveLength(0);
+  });
+
+  it("renders resource links on the resources page", () => {
+    render(
+      <I18nProvider>
+        <PublicationCategoryPage category="resources" />
+      </I18nProvider>,
+    );
+
+    expect(screen.getByRole("heading", { level: 1, name: "Resources" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Building effective agents/i })).toHaveAttribute(
+      "href",
+      "https://www.anthropic.com/research/building-effective-agents",
+    );
+    expect(document.querySelectorAll(".resource-card")).toHaveLength(17);
+    expect(document.querySelector(".publication-back")).toHaveAttribute("href", "/publications");
+  });
+
+  it("renders the empty papers page", () => {
+    render(
+      <I18nProvider>
+        <PublicationCategoryPage category="papers" />
+      </I18nProvider>,
+    );
+
+    expect(screen.getByText("No papers yet.")).toBeInTheDocument();
+    expect(document.querySelectorAll(".resource-card")).toHaveLength(0);
   });
 });

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronUp, GitBranchPlus, Github, UserRoundCheck, Warehouse, X } from "lucide-react";
 
+import ScrambleText from "@/components/ScrambleText";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useI18n } from "@/i18n";
@@ -173,7 +174,9 @@ export default function Team() {
     <main className="team-page">
       <SiteHeader />
       <section className="team-members content-wrap" aria-label={t("Team")}>
-        <h1 className="team-title">{t("Meet the team")}</h1>
+        <h1 className="team-title" aria-label={t("Meet the team")}>
+          <ScrambleText text={t("Meet the team")} />
+        </h1>
 
         <div className="team-tiles">
           {people.map((person, index) => (
