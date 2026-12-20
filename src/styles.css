@@ -42,41 +42,44 @@
 
 :root {
   --radius: 0.5rem;
-  /* The site sits on a fixed photographic plate, so every surface is ink on
-     grain: near-black paper, warm off-white type, hairline rules. */
-  --background: oklch(0.13 0.003 90);
-  --foreground: oklch(0.955 0.008 90);
-  --card: oklch(0.185 0.004 90);
-  --card-foreground: oklch(0.955 0.008 90);
-  --popover: oklch(0.19 0.004 90);
-  --popover-foreground: oklch(0.955 0.008 90);
-  --primary: oklch(0.955 0.008 90);
-  --primary-foreground: oklch(0.145 0.003 90);
-  --secondary: oklch(0.24 0.004 90);
-  --secondary-foreground: oklch(0.955 0.008 90);
-  --muted: oklch(0.235 0.004 90);
-  --muted-foreground: oklch(0.72 0.008 90);
-  --accent: oklch(0.25 0.004 90);
-  --accent-foreground: oklch(0.955 0.008 90);
-  --destructive: oklch(0.66 0.19 27);
-  --border: oklch(1 0 0 / 13%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.82 0.13 174);
-  /* Selection and nav hover share one cyan so they cannot drift apart. */
-  --select: oklch(0.83 0.14 205);
-  --coral: oklch(0.73 0.17 36);
-  --mint: oklch(0.82 0.13 174);
+  /* Paper and ink: warm off-white stock, near-black type, hairline rules.
+     Accents are tuned darker than the old dark theme so every label, link
+     and pill clears readable contrast on the light surface. */
+  --background: oklch(0.972 0.007 92);
+  --foreground: oklch(0.185 0.006 78);
+  --card: oklch(0.994 0.003 92);
+  --card-foreground: oklch(0.185 0.006 78);
+  --popover: oklch(0.994 0.003 92);
+  --popover-foreground: oklch(0.185 0.006 78);
+  --primary: oklch(0.185 0.006 78);
+  --primary-foreground: oklch(0.985 0.004 92);
+  --secondary: oklch(0.93 0.006 92);
+  --secondary-foreground: oklch(0.185 0.006 78);
+  --muted: oklch(0.935 0.006 92);
+  --muted-foreground: oklch(0.45 0.008 80);
+  --accent: oklch(0.93 0.006 92);
+  --accent-foreground: oklch(0.185 0.006 78);
+  --destructive: oklch(0.55 0.19 27);
+  --border: oklch(0.185 0.006 78 / 12%);
+  --input: oklch(0.185 0.006 78 / 16%);
+  --ring: oklch(0.5 0.125 222);
+  /* Hover and focus cyan is deep enough to read as text on paper; the
+     bright cyan stays for selection highlights and hovered pills. */
+  --select: oklch(0.5 0.125 222);
+  --select-bright: oklch(0.84 0.13 203);
+  --coral: oklch(0.53 0.17 36);
+  --mint: oklch(0.62 0.13 172);
   /* One tone per person: card outline, Visit pill and the Get in Touch
      sweep all read from it, so the four cannot drift apart. */
-  --tone-blue: oklch(0.7 0.15 258);
-  --tone-purple: oklch(0.71 0.18 305);
-  --tone-green: oklch(0.76 0.14 158);
-  --tone-red: oklch(0.68 0.18 27);
-  --tone-yellow: oklch(0.78 0.15 90);
+  --tone-blue: oklch(0.47 0.16 258);
+  --tone-purple: oklch(0.48 0.18 305);
+  --tone-green: oklch(0.47 0.13 160);
+  --tone-red: oklch(0.52 0.19 27);
+  --tone-yellow: oklch(0.52 0.12 78);
   --on-accent: oklch(0.16 0.01 60);
-  --periwinkle: oklch(0.72 0.14 267);
-  --butter: oklch(0.9 0.14 98);
-  --hero-wash: oklch(0.17 0.004 90);
+  --periwinkle: oklch(0.55 0.15 267);
+  --butter: oklch(0.85 0.14 95);
+  --hero-wash: oklch(0.935 0.008 92);
   --canopy-width: clamp(56px, 8.2vw, 92px);
   --canopy-depth: clamp(24px, 3.2vw, 36px);
   --orbit-size: 96px;
@@ -89,17 +92,28 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overscroll-behavior-y: none; }
 
-/* Text selected for copying reads as cyan on ink, at every size. */
-::selection { background: var(--select); color: #060606; text-shadow: none; }
-body { margin: 0; background-color: #060606; color: var(--foreground); font-family: var(--font-sans); font-size: 14px; overscroll-behavior-y: none; }
+/* Text selected for copying reads as bright cyan with ink type, at every size. */
+::selection { background: var(--select-bright); color: var(--foreground); text-shadow: none; }
+body { margin: 0; background-color: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 14px; overscroll-behavior-y: none; }
 
-/* One fixed grain plate behind the whole site: the 16:10 crop on desktop, the
-   9:19 crop on phones. Swapped rather than stretched, so the texture keeps its
-   density instead of smearing on tall screens. */
-body::before { position: fixed; z-index: -1; inset: 0; content: ""; background: #060606 url("./assets/theme/backdrop-desktop.jpg") center / cover no-repeat; }
-@media (max-width: 760px) {
-  body::before { background-image: url("./assets/theme/backdrop-mobile.jpg"); }
+/* A fixed paper ground behind the whole site: two faint washes of the brand
+   cyan and butter, then a fine grain tile on top so the sheet has tooth. */
+body::before {
+  position: fixed; z-index: -1; inset: 0; content: ""; pointer-events: none;
+  background:
+    radial-gradient(1100px 620px at 88% -8%, color-mix(in oklab, var(--select-bright) 20%, transparent), transparent 62%),
+    radial-gradient(900px 520px at -6% 108%, color-mix(in oklab, var(--butter) 16%, transparent), transparent 60%),
+    var(--background);
 }
+body::after {
+  position: fixed; z-index: -1; inset: 0; content: ""; opacity: 0.05; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* The custom cursor inverts over whatever sits under it, so the same dot
+   stays visible on paper, dark photos and ink pills. */
+body .__ma-cursor-dot, body .__ma-cursor-ring { mix-blend-mode: difference; }
 button, input { font: inherit; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
@@ -112,9 +126,9 @@ main { overflow-x: clip; }
 .scramble-word::before { content: attr(data-word); visibility: hidden; }
 .scramble-live { position: absolute; inset: 0; display: block; white-space: pre; }
 
-.site-header { position: sticky; top: 10px; z-index: 50; display: flex; align-items: center; justify-content: space-between; width: min(1140px, calc(100% - 48px)); height: 72px; margin: 12px auto 0; padding: 0 22px; border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); border-radius: 12px; background: color-mix(in oklab, #0b0b0b 78%, transparent); box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 7%, transparent), 0 14px 40px rgb(0 0 0 / 0.45); backdrop-filter: blur(16px) saturate(1.1); -webkit-backdrop-filter: blur(16px) saturate(1.1); }
+.site-header { position: sticky; top: 10px; z-index: 50; display: flex; align-items: center; justify-content: space-between; width: min(1140px, calc(100% - 48px)); height: 72px; margin: 12px auto 0; padding: 0 22px; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); border-radius: 12px; background: color-mix(in oklab, var(--card) 82%, transparent); box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 80%, transparent), 0 14px 40px rgb(20 18 16 / 0.10); backdrop-filter: blur(16px) saturate(1.1); -webkit-backdrop-filter: blur(16px) saturate(1.1); }
 .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; }
-.brand-mark { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: #0a0a0a; box-shadow: 0 0 0 1px color-mix(in oklab, #fff 16%, transparent); color: var(--background); font-size: 12px; font-weight: 800; }
+.brand-mark { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: #141210; box-shadow: 0 2px 6px rgb(20 18 16 / 0.22); color: var(--background); font-size: 12px; font-weight: 800; }
 .site-header .brand { gap: 10px; font-size: 20px; font-weight: 700; }
 .site-header .brand-mark { width: 34px; height: 34px; padding: 6px; object-fit: contain; }
 .main-nav { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); transform: translate(-50%, -50%); }
@@ -295,7 +309,7 @@ main { overflow-x: clip; }
 .insight-card-repositories-value, .insight-card-contributions-value, .insight-card-followers-value { display: flex; align-items: center; justify-content: center; gap: 4px; }
 .insight-card-repositories-value svg, .insight-card-contributions-value svg, .insight-card-followers-value svg { width: 14px; height: 14px; color: var(--muted-foreground); stroke-width: 2; }
 .insight-card-stats span { color: var(--muted-foreground); font-size: 9px; line-height: 1.2; }
-.insight-card-contact { position: relative; isolation: isolate; container-type: inline-size; overflow: hidden; display: flex; flex: 0 0 auto; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 48px; margin-top: 30px; padding: 4px 8px; border-radius: 999px; background: linear-gradient(105deg, #050505 0%, #181818 82%, #b8b8b8 100%); color: #fff; font-size: 14px; font-weight: 500; text-align: center; cursor: pointer; transition: transform 160ms var(--ease-out); }
+.insight-card-contact { position: relative; isolation: isolate; container-type: inline-size; overflow: hidden; display: flex; flex: 0 0 auto; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 48px; margin-top: 30px; padding: 4px 8px; border-radius: 999px; background: linear-gradient(105deg, #141210 0%, #2a2622 80%, #7a746c 100%); color: #fff; font-size: 14px; font-weight: 500; text-align: center; cursor: pointer; transition: transform 160ms var(--ease-out); }
 .insight-card-contact:active { transform: scale(0.97); }
 .insight-card-contact::before { position: absolute; z-index: -1; inset: 0; content: ""; border-radius: inherit; background: linear-gradient(105deg, color-mix(in oklab, var(--tone, var(--mint)) 84%, #000) 0%, color-mix(in oklab, var(--tone, var(--mint)) 68%, #000) 82%, color-mix(in oklab, var(--tone, var(--mint)) 42%, #fff) 100%); opacity: 0; transition: opacity 200ms var(--ease-out); }
 .insight-card-contact:hover::before { opacity: 1; }
@@ -323,13 +337,13 @@ main { overflow-x: clip; }
 .cta-copy { margin: 14px 0 22px; color: var(--muted-foreground); font-size: 12px; line-height: 1.7; }
 .signup-form.compact { width: min(420px, 100%); }
 
-.site-footer { margin-top: 75px; padding: 50px max(32px, calc((100% - 1100px) / 2)) 36px; background: var(--card); }
+.site-footer { margin-top: 75px; padding: 50px max(32px, calc((100% - 1100px) / 2)) 36px; border-top: 1px solid var(--border); background: var(--card); }
 .footer-bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 11px; }
 .footer-bottom > span { justify-self: center; color: var(--muted-foreground); }
 .footer-bottom > div { display: flex; justify-content: flex-end; gap: 18px; color: var(--muted-foreground); }
 .footer-bottom .brand { justify-self: start; font-size: 16px; }
-.footer-bottom .brand-mark { width: 30px; height: 30px; padding: 5px; background: #0a0a0a; object-fit: contain; }
-.scroll-top-button { position: fixed; z-index: 10; right: 24px; bottom: 24px; display: grid; width: 48px; height: 48px; place-items: center; border: 0; border-radius: 50%; background: var(--foreground); color: var(--background); box-shadow: 0 10px 28px rgb(0 0 0 / 0.5); cursor: pointer; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), background 200ms ease; }
+.footer-bottom .brand-mark { width: 30px; height: 30px; padding: 5px; background: #141210; object-fit: contain; }
+.scroll-top-button { position: fixed; z-index: 10; right: 24px; bottom: 24px; display: grid; width: 48px; height: 48px; place-items: center; border: 0; border-radius: 50%; background: var(--foreground); color: var(--background); box-shadow: 0 10px 28px rgb(20 18 16 / 0.24); cursor: pointer; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), background 200ms ease; }
 .scroll-top-button.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 @starting-style {
   .scroll-top-button.is-visible { opacity: 0; transform: translateY(14px); }
@@ -440,7 +454,7 @@ main { overflow-x: clip; }
    full card over the page, so the grid behind never reflows. */
 /* All five sit on one line at every size above the phone breakpoint. */
 .team-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-.team-tile { --tile-avatar: clamp(40px, 4.2vw, 50px); display: block; width: 100%; padding: 0 0 14px; overflow: hidden; border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); border-radius: 12px; background: var(--card); font: inherit; text-align: left; cursor: pointer; transition: border-color 200ms ease, box-shadow 200ms ease, scale 160ms var(--ease-out); }
+.team-tile { --tile-avatar: clamp(40px, 4.2vw, 50px); display: block; width: 100%; padding: 0 0 14px; overflow: hidden; border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); border-radius: 12px; background: var(--card); box-shadow: 0 1px 2px rgb(20 18 16 / 0.04); font: inherit; text-align: left; cursor: pointer; transition: border-color 200ms ease, box-shadow 200ms ease, scale 160ms var(--ease-out); }
 .team-tile-cover { display: block; aspect-ratio: 3 / 1; overflow: hidden; }
 .team-tile-image { display: block; width: 100%; height: 100%; background-position: center; background-size: cover; transition: transform 200ms var(--ease-out); }
 .team-tile-avatar { display: block; width: var(--tile-avatar); height: var(--tile-avatar); margin: calc(var(--tile-avatar) / -2) 0 0 12px; border: 2px solid var(--card); border-radius: 50%; background-position: center; background-size: cover; filter: grayscale(1); }
@@ -448,7 +462,7 @@ main { overflow-x: clip; }
 .team-tile-handle { display: block; margin: 1px 12px 0; color: var(--muted-foreground); font-size: 11px; line-height: 1.2; }
 /* Hover reads the person's own tone, never the global cyan cursor colour. */
 @media (hover: hover) and (pointer: fine) {
-  .team-tile:hover { border-color: color-mix(in oklab, var(--tone, var(--select)) 62%, transparent); box-shadow: 0 14px 32px rgb(0 0 0 / .4); }
+  .team-tile:hover { border-color: color-mix(in oklab, var(--tone, var(--select)) 62%, transparent); box-shadow: 0 14px 32px rgb(20 18 16 / 0.16); }
   .team-tile:hover .team-tile-image { transform: scale(1.06); }
   .team-tile:hover .team-tile-name { color: var(--tone, var(--select)); }
 }
@@ -465,16 +479,16 @@ main { overflow-x: clip; }
   .team-dialog[open] { opacity: 0; transform: translateY(12px) scale(0.975); }
 }
 .team-dialog[open].is-closing { opacity: 0; transform: translateY(12px) scale(0.975); }
-.team-dialog::backdrop { background: rgb(3 3 3 / .74); backdrop-filter: blur(9px) saturate(1.05); -webkit-backdrop-filter: blur(9px) saturate(1.05); opacity: 0; transition: opacity 200ms var(--ease-out); }
+.team-dialog::backdrop { background: rgb(20 18 16 / .42); backdrop-filter: blur(9px) saturate(1.05); -webkit-backdrop-filter: blur(9px) saturate(1.05); opacity: 0; transition: opacity 200ms var(--ease-out); }
 .team-dialog[open]::backdrop { opacity: 1; }
 @starting-style {
   .team-dialog[open]::backdrop { opacity: 0; }
 }
 .team-dialog[open].is-closing::backdrop { opacity: 0; }
-.team-dialog .insight-card { width: 100%; height: min(430px, calc(100dvh - 64px)); padding: 18px; border-radius: 18px; box-shadow: 0 34px 90px rgb(0 0 0 / .6); }
+.team-dialog .insight-card { width: 100%; height: min(430px, calc(100dvh - 64px)); padding: 18px; border-radius: 18px; box-shadow: 0 34px 90px rgb(20 18 16 / .28); }
 .team-dialog .insight-card-contact { margin-top: auto; }
-.team-dialog-close { position: absolute; z-index: 3; top: 27px; right: 27px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 50%; background: rgb(8 8 8 / .72); color: var(--foreground); cursor: pointer; backdrop-filter: blur(6px); transition: background .2s ease, color .2s ease, transform .2s ease; }
-.team-dialog-close:hover { background: var(--select); color: #060606; }
+.team-dialog-close { position: absolute; z-index: 3; top: 27px; right: 27px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 50%; background: rgb(255 255 255 / .88); color: var(--foreground); box-shadow: 0 4px 14px rgb(20 18 16 / .22); cursor: pointer; backdrop-filter: blur(6px); transition: background .2s ease, color .2s ease, transform .2s ease; }
+.team-dialog-close:hover { background: var(--select-bright); color: #060606; }
 .team-dialog-close:active { transform: scale(.94); }
 .team-dialog-close svg { width: 16px; height: 16px; }
 

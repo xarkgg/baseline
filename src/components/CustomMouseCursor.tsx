@@ -18,7 +18,7 @@ export default function CustomMouseCursor() {
       hideDefault: true,
     });
     const trail = new Trail({
-      color: "oklch(0.82 0.13 174 / 0.34)",
+      color: "oklch(0.5 0.11 172 / 0.36)",
       size: 3,
       length: 10,
       decay: 0.14,
