@@ -341,7 +341,9 @@ main { overflow-x: clip; }
   .hero { min-height: 610px; padding-top: 150px; }
 }
 @media (max-width: 959px) {
-  .language-switcher { display: none; }
+  .language-switcher summary { width: 40px; height: 40px; min-height: 40px; justify-content: center; gap: 0; padding: 0; }
+  .language-switcher summary > span:not(.language-flag) { display: none; }
+  .language-switcher summary > svg { display: none; }
   .workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .insight-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -358,7 +360,8 @@ main { overflow-x: clip; }
   .nav-dropdown { padding: 0 12px; }
   .dropdown-menu { position: static; margin-top: 7px; box-shadow: none; }
   .header-actions { right: 62px; gap: 10px; }
-  .language-switcher { display: none; }
+  .language-switcher { position: static; }
+  .language-menu { top: calc(100% + 16px); }
   .nav-cta { margin: 0; padding-inline: 16px; font-size: 15px; }
   .hero { min-height: 500px; margin-top: -28px; padding: 125px 20px 88px; }
   .hero-inner { width: fit-content; max-width: calc(100vw - 184px); }
